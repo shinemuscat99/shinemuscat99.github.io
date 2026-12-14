@@ -3,135 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>강릉청년 놀줴이야</title>
+  <title>강릉청년 놀줴이야 | KNUG여가패스</title>
+  <meta name="description" content="강릉에서 갈 곳을 찾고 KNUG여가패스를 살펴보세요.">
+  <!-- 공유 미리보기 (정적 배포라 모든 주소가 같은 미리보기를 써요) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KNUG여가패스">
+  <meta property="og:title" content="강릉청년 놀줴이야">
+  <meta property="og:description" content="강릉의 가게와 KNUG여가패스를 한곳에서 살펴보세요.">
+  <meta property="og:url" content="https://shinemuscat99.github.io/">
+  <meta property="og:image" content="https://shinemuscat99.github.io/images/knug-mark.png">
+  <meta name="theme-color" content="#FFFFFF">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1861791450976149"
      crossorigin="anonymous"></script>
   <!-- 글꼴: Pretendard (인터넷이 없으면 시스템 기본 글꼴로 바뀌고, 페이지는 그대로 동작합니다.) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
-  <main class="app">
+  <!-- 화면이 바뀔 때마다 무작위로 바뀌는 강릉 풍경 (은은한 배경, 내용은 아님) -->
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
 
-    <!-- 모든 화면 왼쪽 위에 고정되는 로고 -->
-    <header class="app-bar">
-      <span class="brand" role="img" aria-label="KNUG여가패스">
+  <!-- 상단 흰 바: 로고(홈으로) · 공유 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="KNUG여가패스 홈">
         <img class="brand-mark" src="images/knug-mark.png" alt="">
         <img class="brand-word" src="images/knug-wordmark.png" alt="">
-      </span>
-    </header>
-
-    <!-- 데이터 파일 입력 오류·안내 (모든 화면 위쪽에 보임) -->
-    <div id="data-alerts" class="alerts" hidden>
-      <div id="data-error" class="notice notice-error" role="alert" hidden></div>
-      <details id="data-warning" class="notice notice-warning" hidden>
-        <summary id="warning-summary"></summary>
-        <div id="warning-body" class="warning-body"></div>
-      </details>
+      </a>
+      <button id="btn-share" class="topbar-share" type="button">공유</button>
     </div>
+  </header>
 
-    <!-- 시작 화면 -->
-    <section id="screen-start" class="screen is-active" aria-labelledby="start-title">
+  <!-- 가게 정보를 불러오지 못했을 때 등 방문자 안내 -->
+  <div id="notice" class="notice" hidden></div>
 
-      <!-- 위 절반: 큰 로고 -->
-      <div class="start-logo" role="img" aria-label="KNUG여가패스" data-anim>
-        <img class="start-logo-mark" src="images/knug-mark.png" alt="">
-        <img class="start-logo-word" src="images/knug-wordmark.png" alt="">
-      </div>
+  <!-- 화면 (app.js가 주소에 맞춰 홈·목록·가게·패스를 그림) -->
+  <main id="view" class="view"></main>
 
-      <!-- 아래 절반: 문구 → 3단계 그림 → 시작하기 -->
-      <div class="start-body">
-        <h1 id="start-title" data-anim>할인받고 놀자. 어디갈래?</h1>
+  <!-- 공유 결과 안내 (성공·실패 문구만 읽어 줌) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        <!-- 고르는 순서 3단계: 그림(배경 투명) + 남색 글자 -->
-        <ol class="start-steps" data-anim aria-label="고르는 순서">
-          <li><img src="images/icon-situation.png" alt=""><span class="step-no">1단계</span><strong>상황</strong></li>
-          <li><img src="images/icon-kind.png" alt=""><span class="step-no">2단계</span><strong>종류</strong></li>
-          <li><img src="images/icon-location.png" alt=""><span class="step-no">3단계</span><strong>위치</strong></li>
-        </ol>
+  <!-- 스크립트가 꺼져 있을 때 -->
+  <noscript><p class="noscript">이 페이지는 자바스크립트를 켜야 볼 수 있어요.</p></noscript>
 
-        <button id="btn-start" class="btn btn-primary" type="button" data-anim>시작하기</button>
-      </div>
-    </section>
-
-    <!-- 단계 화면 (상황 → 끌리는 것 → 동네) -->
-    <section id="screen-question" class="screen" aria-live="polite">
-      <div class="q-head">
-        <!-- 위쪽 막대: ← 이전 · 진행 막대 · 단계 숫자 · ↻ 처음으로 -->
-        <header class="topbar">
-          <button id="btn-back" class="icon-btn" type="button" aria-label="이전"></button>
-          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
-          <span id="progress-text" class="step-badge">1 / 3</span>
-          <button id="btn-restart" class="icon-btn" type="button" aria-label="처음으로"></button>
-        </header>
-        <!-- 단계 탭 [상황] [종류] [위치]: 이미 고른 단계를 누르면 그 단계로 돌아감 (app.js가 채움) -->
-        <nav class="step-nav" aria-label="단계 다시 고르기"></nav>
-        <!-- 특정 '동네 + 상황'일 때만 보이는 추천 카드 (flow.js의 STEP_TIPS) -->
-        <div id="step-tip" class="step-tip" hidden></div>
-        <div class="question-head">
-          <h2 id="question-title" class="question-title"></h2>
-          <p id="question-hint" class="question-hint"></p>
-        </div>
-      </div>
-      <!-- 보기 블록 + 아래 고정 [다음] 버튼 -->
-      <div class="q-sheet">
-        <div id="options" class="options"></div>
-        <!-- 여러 개 고르는 단계(상황)에서만 보이는 [다음] 버튼 -->
-        <button id="btn-next" class="btn btn-primary btn-next" type="button" hidden>다음</button>
-      </div>
-    </section>
-
-    <!-- 결과 화면 -->
-    <section id="screen-result" class="screen">
-      <!-- 위: 제목 → 내가 고른 길 -->
-      <div class="result-head">
-        <h2 id="result-title" class="result-title" data-anim></h2>
-        <p id="route-path" class="route-path" data-anim></p>
-      </div>
-
-      <div class="result-sheet">
-        <!-- 단계 버튼: 결과에서 바로 상황·종류·위치를 다시 고르기 -->
-        <nav class="step-nav" aria-label="단계 다시 고르기"></nav>
-
-        <p id="result-message" class="result-message" hidden></p>
-
-        <h3 id="same-title" class="section-title"></h3>
-        <ol id="same-list" class="place-list"></ol>
-
-        <details id="other-areas" class="other-areas" hidden>
-          <summary id="other-summary">다른 동네도 볼래?</summary>
-          <div id="other-groups" class="other-groups"></div>
-        </details>
-
-        <div id="suggestions" class="suggestions" hidden>
-          <p id="suggestion-title" class="suggestion-title"></p>
-          <div id="suggestion-list" class="suggestion-list"></div>
-        </div>
-
-        <!-- 아래 고정 버튼 바: [이전] 얇은 선 · [처음부터 다시] 남색 -->
-        <div class="result-actions">
-          <button id="btn-result-back" class="btn btn-line-box" type="button">이전</button>
-          <button id="btn-result-restart" class="btn btn-primary" type="button">처음부터 다시</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- flow.js, places.js에 문법 오류가 있을 때 몇 번째 줄인지 알아내기 위한 코드 -->
+  <!-- flow.js, places.js, passes.js, place-moods.js에 문법 오류가 있을 때 몇 번째 줄인지 알아내기 위한 코드 (운영자 진단용) -->
   <script>
     window.DATA_FILE_ERRORS = {};
     window.addEventListener("error", function (e) {
-      ["flow.js", "places.js"].forEach(function (file) {
+      ["flow.js", "places.js", "passes.js", "place-moods.js"].forEach(function (file) {
         if (e.filename && e.filename.indexOf(file) !== -1) {
           window.DATA_FILE_ERRORS[file] = { line: e.lineno, message: e.message };
         }
       });
     });
   </script>
-  <script src="flow.js?v=11"></script>
-  <script src="places.js?v=11"></script>
-  <script src="app.js?v=13"></script>
-  <script src="motion.js?v=9"></script>
+  <script src="flow.js?v=12"></script>
+  <script src="places.js?v=12"></script>
+  <script src="passes.js?v=2"></script>
+  <script src="place-moods.js?v=1"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>

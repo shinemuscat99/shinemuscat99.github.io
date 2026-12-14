@@ -52,12 +52,12 @@ const STEPS = {
   //                 다시 보이게 하려면 보기를 만들고 그 areas 로 옮기세요.
   //                 (예전 보기: "시내·터미널·포남동·강릉역", "강문·초당·안목 등")
   area: {
-    title: "어느 동네로 가고 싶어요?",
+    title: "어느 동네가 좋아요?",
     options: [
       { emoji: "", label: "교동", value: "교동", areas: ["교동"] },
       { emoji: "", label: "택지", value: "택지", areas: ["택지"] },
       // 지변동은 유천 바로 옆이라 유천 보기에 넣어요
-      { emoji: "", label: "유천", value: "유천", areas: ["유천", "지변동"] }
+      { emoji: "", label: "유천·지변동", value: "유천", areas: ["유천", "지변동"] }
     ],
     hiddenAreas: ["시내", "버스터미널", "임당동", "포남동", "강릉역",
                   "강문", "초당동", "안목", "경포", "사천", "병산동", "남항진"]
@@ -65,33 +65,33 @@ const STEPS = {
 
   // ------------------------- 1단계 지금 상황 -------------------------
   mood: {
-    title: "지금 어떤 상황이야?",
+    title: "지금은 어떤가요?",
     maxPick: 3,      // 최대 몇 개까지 고를 수 있는지 (없거나 1이면 하나만 고르고 바로 다음으로)
     // group: 같은 group 끼리는 하나만 고를 수 있어요. 다른 걸 누르면 바뀌어요.
     //        (같은 group 은 붙여서 적어 주세요. 화면에서 group 사이에 구분선이 생겨요.)
     options: [
-      { emoji: "", label: "시간 많음",           value: "시간 많음", group: "시간" },
-      { emoji: "", label: "잠깐 시간 때우기",     value: "잠깐",      group: "시간" },
-      { emoji: "", label: "식사 후 갈 곳",        value: "식사 후",   group: "식사" },
-      { emoji: "", label: "식사 전 갈 곳",        value: "식사 전",   group: "식사" },
-      { emoji: "", label: "연인 혹은 썸 상대와",  value: "연인",      group: "누구와" },
-      { emoji: "", label: "친구랑",              value: "친구",      group: "누구와" },
+      { emoji: "", label: "시간이 넉넉해요",     value: "시간 많음", group: "시간" },
+      { emoji: "", label: "시간이 조금 있어요",   value: "잠깐",      group: "시간" },
+      { emoji: "", label: "식사 후",            value: "식사 후",   group: "식사" },
+      { emoji: "", label: "식사 전",            value: "식사 전",   group: "식사" },
+      { emoji: "", label: "데이트",             value: "연인",      group: "누구와" },
+      { emoji: "", label: "친구와",             value: "친구",      group: "누구와" },
       { emoji: "", label: "혼자",                value: "혼자",      group: "누구와" },
-      { emoji: "", label: "가족과 함께",          value: "가족",      group: "누구와" }
+      { emoji: "", label: "가족과",             value: "가족",      group: "누구와" }
     ]
   },
 
   // ------------------------- 2단계 끌리는 것 -------------------------
   // 화면에 나오는 순서는 지금 상황(1단계) 답에 따라 아래 WANT_ORDER 규칙으로 바뀝니다.
   want: {
-    title: "지금 뭐가 끌려?",
+    title: "무엇을 찾으세요?",
     options: [
-      { emoji: "", label: "커피를 좋아하시나요?",                       value: "커피",       path: "커피" },
-      { emoji: "", label: "디저트를 좋아하시나요?",                     value: "디저트",     path: "디저트" },
-      { emoji: "", label: "여기 아는 사람만 아는 맛집인데 가보셨어요?",   value: "숨은 맛집",  path: "숨은 맛집" },
-      { emoji: "", label: "여기 맛있기로 유명한데 아직 안 가보셨어요?",   value: "유명 맛집",  path: "유명 맛집" },
-      { emoji: "", label: "식사·커피 말고 이런 곳은 어떠세요?",          value: "구경거리",   path: "구경거리" },
-      { emoji: "", label: "자연과 힐링 하실래요?",                       value: "자연·힐링",  path: "자연·힐링" }
+      { emoji: "", label: "커피",                       value: "커피",       path: "커피" },
+      { emoji: "", label: "디저트",                     value: "디저트",     path: "디저트" },
+      { emoji: "", label: "숨은 맛집",   value: "숨은 맛집",  path: "숨은 맛집" },
+      { emoji: "", label: "유명 맛집",   value: "유명 맛집",  path: "유명 맛집" },
+      { emoji: "", label: "구경거리",          value: "구경거리",   path: "구경거리" },
+      { emoji: "", label: "자연과 산책",                       value: "자연·힐링",  path: "자연과 산책" }
     ]
   },
 
@@ -99,12 +99,12 @@ const STEPS = {
   // 업체 카드에 카페 종류 문구(예: 핸드드립 포함한 찐 커피맛집)를 보여 줄 때만 써요.
   // 다시 질문 단계로 쓰려면 위 '끌리는 것'의 커피·카페 보기에 next: "cafeType" 을 붙이세요.
   cafeType: {
-    title: "어떤 카페가 좋아?",
+    title: "어떤 카페가 좋아요?",
     options: [
-      { emoji: "", label: "핸드드립 포함한 찐 커피맛집",         value: "찐 커피맛집" },
-      { emoji: "", label: "유명하고 규모있는 곳",                value: "대형·유명" },
-      { emoji: "", label: "소규모로 사장님의 정성이 돋보이는 곳", value: "소규모 정성" },
-      { emoji: "", label: "베이커리 또는 구움과자가 맛있는 곳",   value: "베이커리" }
+      { emoji: "", label: "핸드드립",         value: "찐 커피맛집" },
+      { emoji: "", label: "규모가 큰 유명 카페",                value: "대형·유명" },
+      { emoji: "", label: "작은 카페", value: "소규모 정성" },
+      { emoji: "", label: "빵과 구움과자",   value: "베이커리" }
     ]
   }
 };
@@ -133,7 +133,7 @@ const STEP_TIPS = [];
 const STEP_NAMES = {
   mood: "상황",
   want: "종류",
-  area: "위치",
+  area: "동네",
   cafeType: "카페"
 };
 
