@@ -59,7 +59,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 
-/* 배경 풍경: 화면 전체에 은은하게 깔고(투명도 0.13), 글자는 흰 바탕 위처럼 읽히게 */
+/* 배경 풍경: 화면 전체에 은은하게 깔고(투명도 0.22), 글자는 흰 바탕 위처럼 읽히게 */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -69,7 +69,7 @@ a { color: inherit; }
   transition: opacity 400ms ease-out;
   pointer-events: none;
 }
-.backdrop.is-on { opacity: var(--backdrop-opacity, 0.13); }   /* 사진 가장 어두운 곳 위에서도 보조 글자 대비 4.5:1 이상 */
+.backdrop.is-on { opacity: var(--backdrop-opacity, 0.22); }
 body { background: var(--bg); }
 .view, .notice { position: relative; }
 
