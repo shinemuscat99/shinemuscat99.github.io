@@ -353,9 +353,6 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
   line-height: 1.2;
   letter-spacing: -0.03em;
 }
-#screen-question[data-step="mood"] .question-head::after { content: "Occasion"; }
-#screen-question[data-step="want"] .question-head::after { content: "Wants"; }
-#screen-question[data-step="area"] .question-head::after { content: "Location"; }
 #screen-question[data-step="cafeType"] .question-head::after { content: "Cafe"; }
 .question-title {
   padding: 0 6px 6px;
@@ -365,6 +362,8 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
   letter-spacing: -0.04em;
 }
 .question-hint { margin-top: 6px; color: var(--muted); }
+/* 평소엔 안내 문구 없음 (상황 단계에서 4개째를 누를 때만 안내가 나타남) */
+.question-hint:empty { display: none; }
 
 /* 보기: 회색 둥근 칸 (참고 이미지의 정보 상자 색) */
 .options { display: flex; flex-direction: column; gap: 8px; }

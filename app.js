@@ -69,9 +69,14 @@ function areasOf(option) {
   return Array.isArray(option.areas) && option.areas.length ? option.areas : [option.value];
 }
 
+// 지금은 보기에서 뺀 동네 (flow.js의 hiddenAreas): 업체 데이터는 맞지만 결과에는 안 나옴
+function hiddenAreas() {
+  return Array.isArray(STEPS.area.hiddenAreas) ? STEPS.area.hiddenAreas : [];
+}
+
 // places.js의 area 로 쓸 수 있는 모든 동네 이름
 function allAreas() {
-  return STEPS.area.options.flatMap(areasOf);
+  return STEPS.area.options.flatMap(areasOf).concat(hiddenAreas());
 }
 
 // 이 업체가 고른 동네 보기에 들어가는지
@@ -144,7 +149,8 @@ function loadPlaces() {
 
     problems.forEach((p) => errorLines.push(`${who}: ${p}`));
     notes.forEach((n) => warningLines.push(`${who}: ${n}`));
-    if (problems.length === 0) validPlaces.push(place);
+    // 보기에서 뺀 동네 업체는 결과에 넣지 않음 (데이터는 그대로)
+    if (problems.length === 0 && !hiddenAreas().includes(area)) validPlaces.push(place);
   });
 }
 
@@ -302,9 +308,8 @@ function renderStep(selectedValue) {
   $("progress-text").textContent = `${index + 1} / ${total}`;
   $("progress-fill").style.width = `${(index / total) * 100}%`;
   $("question-title").textContent = step.title;
-  $("question-hint").textContent = maxPick > 1
-    ? `최대 ${maxPick}개까지 골라 주세요.`
-    : "딱 하나만 골라 주세요.";
+  // 안내 문구는 비워 둠 (상황 단계에서 넘치게 고를 때만 안내)
+  $("question-hint").textContent = "";
   renderTip();
   renderStepNav();
 
@@ -351,7 +356,7 @@ function togglePick(option, maxPick) {
     $("question-hint").textContent = `최대 ${maxPick}개까지예요. 하나를 빼고 다시 골라 주세요.`;
     return;
   }
-  $("question-hint").textContent = `최대 ${maxPick}개까지 골라 주세요.`;
+  $("question-hint").textContent = "";
   $("options").querySelectorAll(".option").forEach((b) => {
     b.classList.toggle("is-selected", picking.includes(b.dataset.value));
   });
