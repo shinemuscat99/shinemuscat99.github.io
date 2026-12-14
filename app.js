@@ -655,21 +655,17 @@ function renderPlace(place) {
   // [사진 자리 ②] 사진(places.js의 사진 칸) 또는 풍경 그림 + 동네 배지
   li.appendChild(renderPlaceMedia(placeCategories, area, text(place["사진"]), text(place.name)));
 
-  // 이름 막대: 왼쪽 분류·동네 + 이름, 오른쪽 회색 한 줄 소개. 누르면 아래 세부 내용이 펼쳐짐
+  // 가게 블록 윗부분: 이름 + 한 줄 소개 + 오른쪽 › / 아래 줄에 선 아이콘 + 작은 라벨 + 굵은 값
+  // 누르면 아래 세부 내용이 펼쳐짐
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "place-toggle";
   toggle.setAttribute("aria-expanded", "false");
 
-  const meta = document.createElement("span");
-  meta.className = "place-meta";
-  meta.textContent = area ? `${categoryText} · ${area}` : categoryText;
-
   const name = document.createElement("span");
   name.className = "place-name";
   name.textContent = text(place.name);
-
-  toggle.append(meta, name);
+  toggle.appendChild(name);
 
   const intro = text(place.intro);
   if (intro) {
@@ -678,6 +674,30 @@ function renderPlace(place) {
     desc.textContent = intro;
     toggle.appendChild(desc);
   }
+
+  // 값이 있는 칸만 그림 (위치 · 종류)
+  const facts = document.createElement("span");
+  facts.className = "place-facts";
+  [["pin", "위치", area], ["cup", "종류", categoryText]].forEach(([icon, label, value]) => {
+    if (!value) return;
+    const fact = document.createElement("span");
+    fact.className = "fact";
+    const mark = document.createElement("span");
+    mark.className = `fact-icon fact-icon-${icon}`;
+    mark.setAttribute("aria-hidden", "true");
+    const labelEl = document.createElement("span");
+    labelEl.className = "fact-label";
+    labelEl.textContent = label;
+    const valueEl = document.createElement("strong");
+    valueEl.className = "fact-value";
+    valueEl.textContent = value;
+    const words = document.createElement("span");
+    words.className = "fact-text";
+    words.append(labelEl, valueEl);
+    fact.append(mark, words);
+    facts.appendChild(fact);
+  });
+  if (facts.children.length > 0) toggle.appendChild(facts);
   li.appendChild(toggle);
 
   const body = document.createElement("div");

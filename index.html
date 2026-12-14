@@ -8,10 +8,18 @@
      crossorigin="anonymous"></script>
   <!-- 글꼴: Pretendard (인터넷이 없으면 시스템 기본 글꼴로 바뀌고, 페이지는 그대로 동작합니다.) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <main class="app">
+
+    <!-- 모든 화면 왼쪽 위에 고정되는 로고 -->
+    <header class="app-bar">
+      <span class="brand" role="img" aria-label="KNUG여가패스">
+        <img class="brand-mark" src="images/knug-mark.png" alt="">
+        <img class="brand-word" src="images/knug-wordmark.png" alt="">
+      </span>
+    </header>
 
     <!-- 데이터 파일 입력 오류·안내 (모든 화면 위쪽에 보임) -->
     <div id="data-alerts" class="alerts" hidden>
@@ -25,69 +33,62 @@
     <!-- 시작 화면 -->
     <section id="screen-start" class="screen is-active" aria-labelledby="start-title">
 
-      <!-- 첫 화면: 강릉 바다 사진 위에 제목 -->
-      <div class="hero">
-        <img class="hero-photo" src="images/hero-beach.jpg" alt="" data-parallax="0.35">
-        <div class="hero-shade" aria-hidden="true"></div>
+      <!-- 위 절반: 큰 로고 -->
+      <div class="start-logo" role="img" aria-label="KNUG여가패스" data-anim>
+        <img class="start-logo-mark" src="images/knug-mark.png" alt="">
+        <img class="start-logo-word" src="images/knug-wordmark.png" alt="">
+      </div>
 
-        <div class="frame-top">
-          <span class="v-mark" aria-hidden="true">강<br>릉</span>
-          <span class="frame-mark" aria-hidden="true"></span>
-        </div>
+      <!-- 아래 절반: 문구 → 3단계 그림 → 시작하기 -->
+      <div class="start-body">
+        <h1 id="start-title" data-anim>할인받고 놀자. 어디갈래?</h1>
 
-        <div class="hero-copy">
-          <h1 id="start-title" data-anim>
-            <span class="title-top">오늘 뭐하지?</span>
-            <span class="title-main">KNUG여가패스로 놀러갈래?</span>
-          </h1>
-          <p class="lead" data-anim>할인받고 놀자.<br>어디갈래?</p>
-          <button id="btn-start" class="btn btn-pill btn-ghost-light magnetic" type="button" data-anim>시작하기</button>
-        </div>
+        <!-- 고르는 순서 3단계: 그림(배경 투명) + 남색 글자 -->
+        <ol class="start-steps" data-anim aria-label="고르는 순서">
+          <li><img src="images/icon-situation.png" alt=""><span class="step-no">1단계</span><strong>상황</strong></li>
+          <li><img src="images/icon-kind.png" alt=""><span class="step-no">2단계</span><strong>종류</strong></li>
+          <li><img src="images/icon-location.png" alt=""><span class="step-no">3단계</span><strong>위치</strong></li>
+        </ol>
 
+        <button id="btn-start" class="btn btn-primary" type="button" data-anim>시작하기</button>
       </div>
     </section>
 
     <!-- 단계 화면 (상황 → 끌리는 것 → 동네) -->
     <section id="screen-question" class="screen" aria-live="polite">
-      <!-- 위쪽 막대: 세로 로고 + 진행 막대 + 단계 숫자 -->
-      <header class="topbar">
-        <span class="v-mark v-mark-small" aria-hidden="true">강<br>릉</span>
-        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
-        <span id="progress-text" class="step-badge">1 / 3</span>
-      </header>
-      <!-- 단계 버튼 [상황] [종류] [위치]: 이미 고른 단계를 누르면 그 단계로 돌아감 (app.js가 채움) -->
-      <nav class="step-nav" aria-label="단계 다시 고르기"></nav>
-      <!-- 특정 '동네 + 상황'일 때만 보이는 추천 카드 (flow.js의 STEP_TIPS) -->
-      <div id="step-tip" class="step-tip" hidden></div>
-      <div class="question-head">
-        <h2 id="question-title" class="question-title"></h2>
-        <p id="question-hint" class="question-hint"></p>
+      <div class="q-head">
+        <!-- 위쪽 막대: ← 이전 · 진행 막대 · 단계 숫자 · ↻ 처음으로 -->
+        <header class="topbar">
+          <button id="btn-back" class="icon-btn" type="button" aria-label="이전"></button>
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          <span id="progress-text" class="step-badge">1 / 3</span>
+          <button id="btn-restart" class="icon-btn" type="button" aria-label="처음으로"></button>
+        </header>
+        <!-- 단계 탭 [상황] [종류] [위치]: 이미 고른 단계를 누르면 그 단계로 돌아감 (app.js가 채움) -->
+        <nav class="step-nav" aria-label="단계 다시 고르기"></nav>
+        <!-- 특정 '동네 + 상황'일 때만 보이는 추천 카드 (flow.js의 STEP_TIPS) -->
+        <div id="step-tip" class="step-tip" hidden></div>
+        <div class="question-head">
+          <h2 id="question-title" class="question-title"></h2>
+          <p id="question-hint" class="question-hint"></p>
+        </div>
       </div>
-      <!-- 아래쪽 종이 시트: 보기 칸 + 다음 + 이전·처음 -->
+      <!-- 보기 블록 + 아래 고정 [다음] 버튼 -->
       <div class="q-sheet">
         <div id="options" class="options"></div>
         <!-- 여러 개 고르는 단계(상황)에서만 보이는 [다음] 버튼 -->
-        <button id="btn-next" class="btn btn-text btn-next" type="button" hidden>다음</button>
-        <div class="question-actions">
-          <button id="btn-back" class="btn btn-text" type="button">이전</button>
-          <button id="btn-restart" class="btn btn-text" type="button">처음으로</button>
-        </div>
+        <button id="btn-next" class="btn btn-primary btn-next" type="button" hidden>다음</button>
       </div>
     </section>
 
     <!-- 결과 화면 -->
     <section id="screen-result" class="screen">
-      <!-- 위: 사진 위 흰 글씨 제목 → 내가 고른 길 -->
+      <!-- 위: 제목 → 내가 고른 길 -->
       <div class="result-head">
-        <div class="frame-top">
-          <span class="v-mark" aria-hidden="true">강<br>릉</span>
-          <span class="frame-mark" aria-hidden="true"></span>
-        </div>
         <h2 id="result-title" class="result-title" data-anim></h2>
         <p id="route-path" class="route-path" data-anim></p>
       </div>
 
-      <!-- 아래: 사진이 비쳐 보이는 반투명 종이 시트 -->
       <div class="result-sheet">
         <!-- 단계 버튼: 결과에서 바로 상황·종류·위치를 다시 고르기 -->
         <nav class="step-nav" aria-label="단계 다시 고르기"></nav>
@@ -107,9 +108,10 @@
           <div id="suggestion-list" class="suggestion-list"></div>
         </div>
 
+        <!-- 아래 고정 버튼 바: [이전] 얇은 선 · [처음부터 다시] 남색 -->
         <div class="result-actions">
-          <button id="btn-result-back" class="btn btn-text" type="button">이전</button>
-          <button id="btn-result-restart" class="btn btn-text btn-text-strong magnetic" type="button">처음부터 다시</button>
+          <button id="btn-result-back" class="btn btn-line-box" type="button">이전</button>
+          <button id="btn-result-restart" class="btn btn-primary" type="button">처음부터 다시</button>
         </div>
       </div>
     </section>
@@ -129,7 +131,7 @@
   </script>
   <script src="flow.js?v=11"></script>
   <script src="places.js?v=11"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
   <script src="motion.js?v=9"></script>
 </body>
 </html>
