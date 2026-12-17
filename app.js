@@ -423,17 +423,6 @@ function render(opts = {}) {
 function featuredPlaces() {
   return validPlaces.filter((p) => photosOf(p).length > 0);
 }
-// 사진이 없는 날 보여 줄 대표 가게: 같은 방문 중 고정
-function featuredPlace() {
-  let id = sessionStorage.getItem("knug-featured");
-  if (!placeById(id || "")) {
-    const pool = validPlaces.filter((p) => !isNature(p));
-    const pick = pool[Math.floor(Math.random() * pool.length)] || validPlaces[0];
-    id = pick ? text(pick.id) : "";
-    sessionStorage.setItem("knug-featured", id);
-  }
-  return placeById(id);
-}
 
 function renderHome(view) {
   document.title = SITE_TITLE;
@@ -487,11 +476,6 @@ function renderHome(view) {
     return h1;
   }
 
-  // 사진이 없는 날: 첫 질문 위에 대표 가게 한 곳을 짧게
-  if (!photos.length) {
-    const pick = featuredPlace();
-    if (pick) panel.append(renderFeatured(pick));
-  }
   panel.append(renderFlow());
   panel.append(renderPassLine());
   return h1;
@@ -503,23 +487,6 @@ function switchTab(key) {
   go({ view: "home", tab: key }, { replace: true, keepScroll: true });
   const t = document.querySelector(`.tab[data-tab="${key}"]`);
   if (t) t.focus();
-}
-
-function renderFeatured(place) {
-  const box = el("section", "featured wrap");
-  box.setAttribute("aria-label", "오늘 소개하는 가게");
-  const a = el("a", "featured-link");
-  a.href = urlFor({ view: "place", placeId: text(place.id) });
-  a.setAttribute("aria-label", `${text(place.name)} 상세 보기`);
-  a.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    openPlace(place);
-  });
-  a.append(el("span", "featured-name", text(place.name)));
-  if (text(place.intro)) a.append(el("span", "featured-intro", text(place.intro)));
-  box.append(a);
-  return box;
 }
 
 // 등록 사진이 있는 가게만: 넓은 사진 + 동네·가게명. 두 장 이상이면 이전·다음

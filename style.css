@@ -221,12 +221,6 @@ body { background: var(--bg); }
 }
 .tab-panel { padding-bottom: var(--gap-topic); }
 
-/* 사진이 없는 날: 첫 질문 위에 대표 가게 한 곳을 짧게 */
-.featured { padding-top: 28px; }
-.featured-link { display: grid; gap: 4px; max-width: 760px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
-.featured-name { font-size: clamp(19px, 5.2vw, 21px); font-weight: 650; }
-.featured-intro { color: var(--text-2); }
-@media (hover: hover) { .featured-link:hover .featured-name { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; } }
 
 /* ==========================================================================
    가게 찾기: 상황 → 종류 → 동네 → 결과
