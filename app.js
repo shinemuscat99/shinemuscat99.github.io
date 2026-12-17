@@ -1,6 +1,6 @@
 /*
- * 강릉청년 놀줴이야 · KNUG여가패스 — 화면 동작 (app.js)
- *   데이터: flow.js(단계·보기·순서 규칙), places.js(가게), passes.js(KNUG여가패스)
+ * 강릉청년 놀줴이야 · 누릉하자 — 화면 동작 (app.js)
+ *   데이터: flow.js(단계·보기·순서 규칙), places.js(가게), passes.js(누릉하자)
  *   화면: 홈(가게·패스 탭) / 목록 / 가게 상세 / 패스 / 찾을 수 없음
  *   주소: 정적 배포라 쿼리로 나눔
  *     ./                       홈 (가게 탭)
@@ -18,7 +18,7 @@ const NAVER_WEB_SEARCH = "https://map.naver.com/p/search/";
 const NAVER_REVIEW_SEARCH = "https://m.search.naver.com/search.naver?query=";
 
 const NATURE = "자연·힐링";       // 장소(가게가 아닌 곳)로 다루는 종류
-const SITE_TITLE = "강릉청년 놀줴이야 | KNUG여가패스";
+const SITE_TITLE = "강릉청년 놀줴이야 | 누릉하자";
 
 const $ = (id) => document.getElementById(id);
 
@@ -439,9 +439,14 @@ function renderHome(view) {
   document.title = SITE_TITLE;
   const photos = featuredPlaces();
   const intro = el("section", "home-intro wrap");
-  const h1 = el("h1", "home-title", "강릉에서 어디 갈까요?");
+  const h1 = el("h1", "home-title");
   h1.tabIndex = -1;
-  intro.append(h1, el("p", "home-lead", "동네 가게와 KNUG여가패스를 한곳에서 살펴보세요."));
+  // 한 구절씩 한 줄로 (사이 빈칸은 화면 읽기 프로그램이 붙여 읽지 않게)
+  ["여가를 누리자", "강릉을 누리자", "누릉하자!"].forEach((line, i) => {
+    if (i > 0) h1.append(" ");
+    h1.append(el("span", "home-title-line", line));
+  });
+  intro.append(h1);
   if (photos.length) {
     // 사진과 소개: 모바일은 위아래, 데스크톱은 7 : 5
     const top = el("div", "home-top");
@@ -451,14 +456,14 @@ function renderHome(view) {
     view.append(intro);
   }
 
-  // 두 진입점: 가게 찾기 · KNUG여가패스
+  // 두 진입점: 가게 찾기 · 누릉하자
   const tabs = el("div", "tabs wrap");
   tabs.setAttribute("role", "tablist");
   tabs.setAttribute("aria-label", "살펴볼 내용");
   const panel = el("div", "tab-panel");
   panel.id = "home-panel";
   panel.setAttribute("role", "tabpanel");
-  [["store", "가게 찾기"], ["pass", "KNUG여가패스"]].forEach(([key, label]) => {
+  [["store", "가게 찾기"], ["pass", "누릉하자"]].forEach(([key, label]) => {
     const t = button("tab", label, () => switchTab(key));
     t.dataset.tab = key;
     t.id = `tab-${key}`;
@@ -550,11 +555,11 @@ function renderHero(places) {
   return hero;
 }
 
-// 가게 찾기 아래 'KNUG여가패스 알아보기' (옅은 물결색 면)
+// 가게 찾기 아래 '누릉하자 알아보기' (옅은 물결색 면)
 function renderPassLine() {
   const box = el("section", "pass-line");
   const inner = el("div", "wrap");
-  inner.append(button("pass-line-link", "KNUG여가패스 알아보기", () => go({ view: "home", tab: "pass" })));
+  inner.append(button("pass-line-link", "누릉하자 알아보기", () => go({ view: "home", tab: "pass" })));
   const active = publicPasses.filter((p) => p.status === "active");
   if (active.length === 1 && passSentence(active[0])) inner.append(el("p", "pass-line-text", passSentence(active[0])));
   box.append(inner);
@@ -1026,7 +1031,7 @@ function renderPlace(view, place) {
       box.append(el("p", "detail-pass-name", text(p.name)));
       if (text(it.item)) box.append(el("p", null, `이곳에서: ${text(it.item)}`));
       if (text(it.note)) box.append(el("p", "detail-pass-note", text(it.note)));
-      box.append(button("btn btn-line", "KNUG여가패스 보기", () => go({ view: "pass", passId: p.id })));
+      box.append(button("btn btn-line", "누릉하자 보기", () => go({ view: "pass", passId: p.id })));
       sec.append(box);
     });
     article.append(sec);
@@ -1047,7 +1052,7 @@ function photoFigure(src, cls) {
 }
 
 // ---------------------------------------------------------------------------
-// 5-6. KNUG여가패스
+// 5-6. 누릉하자
 // ---------------------------------------------------------------------------
 function passSentence(pass) {
   if (text(pass.summary)) return text(pass.summary);
@@ -1068,11 +1073,11 @@ function passSentence(pass) {
 function renderPassOverview() {
   const sec = el("section", "pass-intro");
   const inner = el("div", "wrap");
-  const h = el("h2", "pass-title", "KNUG여가패스");
+  const h = el("h2", "pass-title", "누릉하자");
   inner.append(h);
   const shown = publicPasses.filter((p) => p.status !== "ended");
   if (publicPasses.length === 0) {
-    inner.append(el("p", "pass-lead", "강릉의 KNUG여가패스를 소개해요."));
+    inner.append(el("p", "pass-lead", "강릉의 누릉하자를 소개해요."));
     inner.append(el("p", "pass-status", "패스 구성과 이용 조건은 준비 중이에요."));
     const row = el("div", "chip-row");
     row.append(button("btn btn-primary", "가게 둘러보기", () => go({ view: "home", tab: "store" })));
@@ -1241,13 +1246,13 @@ function shareInfo() {
   }
   if (state.view === "pass") {
     const p = passById(state.passId);
-    return { title: "KNUG여가패스", text: text(p.name) + ": " + (passSentence(p) || "강릉의 KNUG여가패스를 소개해요."), url };
+    return { title: "누릉하자", text: text(p.name) + ": " + (passSentence(p) || "강릉의 누릉하자를 소개해요."), url };
   }
   if (state.view === "home" && state.tab === "pass") {
     const one = publicPasses.length === 1 ? publicPasses[0] : null;
-    return { title: "KNUG여가패스", text: (one && passSentence(one)) || "강릉의 KNUG여가패스를 소개해요.", url };
+    return { title: "누릉하자", text: (one && passSentence(one)) || "강릉의 누릉하자를 소개해요.", url };
   }
-  return { title: "강릉청년 놀줴이야", text: "강릉의 가게와 KNUG여가패스를 한곳에서 살펴보세요.", url: location.origin + location.pathname };
+  return { title: "강릉청년 놀줴이야", text: "강릉의 가게와 누릉하자를 한곳에서 살펴보세요.", url: location.origin + location.pathname };
 }
 
 async function shareCurrent() {

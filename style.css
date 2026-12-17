@@ -1,6 +1,6 @@
 /* ==========================================================================
-   강릉청년 놀줴이야 · KNUG여가패스
-   흰 바탕 위에 동네 가게와 KNUG여가패스를 함께 읽는 모바일 웹.
+   강릉청년 놀줴이야 · 누릉하자
+   흰 바탕 위에 동네 가게와 누릉하자를 함께 읽는 모바일 웹.
    색은 로고에서 가져옴: 남색(주조) · 물결 하늘색(넓은 면) · 해 살구색(한 곳의 작은 강조)
    색·간격·글꼴은 여기 변수만 고치면 됩니다.
    ========================================================================== */
@@ -154,7 +154,7 @@ body { background: var(--bg); }
 }
 .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
 .brand-mark { height: 32px; width: auto; }
-.brand-word { width: 122px; height: auto; }
+.brand-word { color: var(--navy); font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
 .topbar-share {
   min-height: 44px;
   padding: 0 4px;
@@ -198,7 +198,7 @@ body { background: var(--bg); }
 
 .home-intro { padding-top: 32px; }
 .home-title { font-size: clamp(30px, 8.4vw, 34px); font-weight: 700; line-height: 1.25; letter-spacing: -0.03em; }
-.home-lead { margin-top: 8px; color: var(--text-2); }
+.home-title-line { display: block; }
 
 /* 두 진입점 탭: 같은 크기 텍스트, 활성 글자 폭만 2px 남색 밑줄 */
 .tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 22px; border-bottom: 1px solid var(--line); }
@@ -442,7 +442,7 @@ body { background: var(--bg); }
 .detail-pass .btn { margin-top: 12px; }
 
 /* ==========================================================================
-   KNUG여가패스 (옅은 물결색 면 → 흰 본문)
+   누릉하자 (옅은 물결색 면 → 흰 본문)
    ========================================================================== */
 .pass-intro { background: var(--bg-2); }
 .pass-intro .wrap { padding-top: 32px; padding-bottom: 32px; }
